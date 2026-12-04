@@ -159,6 +159,7 @@
 
   // ----- helpers for the detailed tabs -----
   var SD = window.SajuData, ST = window.StarData, ND = window.NumData, E = window.Ephem;
+  var RS = window.RichSaju || {}, RO = window.RichOther || {};
   var EL_HANJA = ['木', '火', '土', '金', '水'];
 
   function pctBars(labels, values, colors, suffix) {
@@ -248,6 +249,7 @@
     var wStrong = wEls.indexOf(Math.max.apply(null, wEls));
     var wWeak = wEls.indexOf(Math.min.apply(null, wEls));
     var areas = '<ul class="tree">' +
+      (RS.DM_MONTH && r.month ? '<li><b>태어난 계절의 결:</b> ' + RS.DM_MONTH[r.day.s][r.month.b] + '</li>' : '') +
       '<li><b>성격:</b> ' + S.DAY_MASTER[r.day.s] + ' ' + EL_STRENGTH[de] + ' ' + EL_CAUTION[wStrong] + '</li>' +
       '<li><b>연애·결혼:</b> ' + dm.love + ' 배우자 자리(일지)는 <b>' + A.spouseGod + '</b>의 기운으로, ' + SD.SPOUSE[A.spouseGod] + '</li>' +
       '<li><b>직업:</b> ' + dm.career + '</li>' +
@@ -277,7 +279,7 @@
         }));
       if (L.current >= 0) {
         var cur = L.cycles[L.current];
-        luckHtml += '<p>지금은 <b>' + S.ganji(cur.p) + ' 대운</b>(천간 ' + cur.godStem + ')입니다. ' + SD.DECADE_TEXT[cur.godStem] + '</p>';
+        luckHtml += '<p>지금은 <b>' + S.ganji(cur.p) + ' 대운</b>(천간 ' + cur.godStem + ')입니다. ' + (RS.DECADE_DEEP ? RS.DECADE_DEEP[cur.godStem] : SD.DECADE_TEXT[cur.godStem]) + '</p>';
       } else if (L.ageNow < L.startAge) {
         luckHtml += '<p>아직 첫 대운이 시작되기 전으로, 월주의 기운이 지배하는 시기입니다.</p>';
       }
@@ -291,7 +293,7 @@
       return [y.year + '년', S.ganji(y.p), y.godStem, y.godBranch, y.rels.length ? y.rels.join(', ') : '특별한 충돌·합 없음'];
     }));
     var y0 = yl[0];
-    var yearText = '<p>올해 ' + thisYear + '년은 <b>' + S.ganji(y0.p) + '년</b>입니다. 천간 ' + S.STEMS[y0.p.s] + '은 ' + name + '님에게 <b>' + y0.godStem + '</b>에 해당합니다. ' + YEAR_LUCK[y0.godStem] +
+    var yearText = '<p>올해 ' + thisYear + '년은 <b>' + S.ganji(y0.p) + '년</b>입니다. 천간 ' + S.STEMS[y0.p.s] + '은 ' + name + '님에게 <b>' + y0.godStem + '</b>에 해당합니다. ' + (RS.YEAR_DEEP ? RS.YEAR_DEEP[y0.godStem] : YEAR_LUCK[y0.godStem]) +
       ' 지지 ' + S.BRANCHES[y0.p.b] + '은 <b>' + y0.godBranch + '</b>의 기운으로 ' + GOD_MEANING[y0.godBranch].replace(/^.*?\. /, '') + '</p>' +
       '<p>12운성으로는 일간이 올해 <b>' + y0.stage + '</b>에 해당하여, ' + SD.STAGE_TEXT[y0.stage] + '</p>' +
       (y0.rels.length ? '<p>원국과의 관계: ' + y0.rels.join(', ') + '. 충·형이 있으면 이동·변화와 건강 관리에, 합이 있으면 인연과 협력에 마음을 쓰세요.</p>' : '');
@@ -312,6 +314,7 @@
       '<p>일주의 천간 <b class="' + S.EL_CLASS[de] + '">' + S.STEMS[r.day.s] + '(' + S.STEMS_KO[r.day.s] + ')</b>은 ' + yinYang(r.day.s) + '의 ' + EL_NATURE[de] + '로, 사주의 주인공인 ' + name + '님 자신을 뜻합니다. ' + S.DAY_MASTER[r.day.s] + '</p>' +
       '<p>' + S.EL_KO[de] + '의 덕목은 ' + EL_VIRTUE[de] + '이며, ' + EL_SEASON[de] + '의 기운과 닮았습니다.</p>' +
       '<p>일주의 납음오행은 <b>' + napDay[0] + '(' + napDay[1] + ')</b>입니다. ' + napDay[2] + '</p>' +
+      (RS.ILJU_DEEP ? '<p>' + RS.ILJU_DEEP[A.dayIdx] + '</p>' : '') +
       '<h3>3. 오행과 십신의 세력</h3>' +
       '<p><b>글자 수 기준 오행</b></p>' + S.barsHtml(c) +
       '<p style="margin-top:12px"><b>지장간과 월령을 반영한 세력</b></p>' + pctBars(S.EL_KO, wEls, S.EL_COLOR, '%') +
@@ -367,6 +370,7 @@
       '<p>오늘의 천간 ' + S.STEMS[t.p.s] + '은 일간에게 <b>' + t.godStem + '</b>, 지지 ' + S.BRANCHES[t.p.b] + '은 <b>' + t.godBranch + '</b>의 기운입니다. ' + g.text + '</p>' +
       '<ul class="tree"><li><b>하면 좋은 일:</b> ' + g.todo + '</li><li><b>조심할 일:</b> ' + g.dont + '</li></ul>' +
       '<h3>2. 분야별 운세</h3>' + scoreBars +
+      (RO.TODAY_EXT && RO.TODAY_EXT[t.godStem] ? '<ul class="tree"><li><b>애정:</b> ' + RO.TODAY_EXT[t.godStem].love + '</li><li><b>직장·학업:</b> ' + RO.TODAY_EXT[t.godStem].work + '</li><li><b>재물:</b> ' + RO.TODAY_EXT[t.godStem].money + '</li><li><b>건강:</b> ' + RO.TODAY_EXT[t.godStem].health + '</li><li><b>저녁 마무리:</b> ' + RO.TODAY_EXT[t.godStem].night + '</li></ul>' : '') +
       '<p class="muted">점수는 오늘의 일진이 용신·일간·원국 지지와 맺는 관계로 계산한 값이며, 재미와 참고용입니다.</p>' +
       (t.notes.length ? '<ul class="tree">' + t.notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>' : '') +
       '<h3>3. 내 사주와 오늘의 관계</h3>' +
@@ -437,13 +441,16 @@
       '<h3>5. 직업과 재물</h3><p>' + ex.career + '</p><p>' + ex.money + '</p>' +
       '<h3>6. 건강</h3><p>' + ex.health + '</p>' +
       '<h3>7. 주의할 점</h3><p>' + z.care + '</p>' +
-      '<h3>8. 상징과 행운</h3><ul class="tree">' +
+      (RO.STAR_DEEP ? '<h3>8. 내면의 모습</h3><p>' + RO.STAR_DEEP[sg.index].inner + '</p>' +
+        '<h3>9. 관계 속의 나</h3><p>' + RO.STAR_DEEP[sg.index].relation + '</p>' +
+        '<h3>10. 성장 과제와 일상 팁</h3><p>' + RO.STAR_DEEP[sg.index].growth + '</p><p>' + RO.STAR_DEEP[sg.index].daily + '</p>' : '') +
+      '<h3>' + (RO.STAR_DEEP ? '11' : '8') + '. 상징과 행운</h3><ul class="tree">' +
       '<li><b>행운의 색:</b> ' + z.color + '</li>' +
       '<li><b>행운의 요일:</b> ' + z.day + '</li>' +
       '<li><b>탄생석:</b> ' + ex.stone + '</li>' +
       '<li><b>꽃:</b> ' + ex.flower + '</li>' +
       '<li><b>관련 신체:</b> ' + ex.body + '</li></ul>' +
-      '<h3>9. 별자리 궁합</h3>' +
+      '<h3>' + (RO.STAR_DEEP ? '12' : '9') + '. 별자리 궁합</h3>' +
       '<p>가장 잘 맞는 별자리는 ' + best.map(function (x) { return '<b>' + x.name + '</b>'; }).join(', ') + '입니다. 전통적으로는 ' + z.good + '이 잘 맞는 것으로 봅니다.</p>' +
       '<p>' + best[0].name + ': ' + best[0].asp.text + '</p>' +
       '<p>조율이 필요한 별자리는 ' + hard.map(function (x) { return '<b>' + x.name + '</b>'; }).join(', ') + '입니다. ' + hard[1].asp.text + '</p>' +
@@ -511,6 +518,8 @@
       '<ul class="tree"><li><b>강점:</b> ' + ex.strengths.join(' · ') + '</li><li><b>과제:</b> ' + ex.challenges.join(' · ') + '</li>' +
       '<li><b>사랑:</b> ' + ex.love + '</li><li><b>직업:</b> ' + ex.career + '</li><li><b>재물:</b> ' + ex.money + '</li></ul>' +
       '<p>' + n.care + '</p>' +
+      (RO.NUM_DEEP && RO.NUM_DEEP[lp] ? '<p>' + RO.NUM_DEEP[lp].inner + '</p>' +
+        '<ul class="tree"><li><b>건강:</b> ' + RO.NUM_DEEP[lp].health + '</li><li><b>관계:</b> ' + RO.NUM_DEEP[lp].relation + '</li><li><b>성장 과제:</b> ' + RO.NUM_DEEP[lp].growth + '</li></ul>' : '') +
       '<h3>2. 생일수 ' + bd + (dt.d !== bd ? ' (태어난 날 ' + dt.d + '일)' : '') + ' — ' + b.name + '</h3>' +
       '<p>태어난 날이 주는 재능입니다. ' + ND.BDAY[dt.d] + ' ' + b.text + '</p>' +
       '<h3>3. 인생의 4단계 — 피너클과 도전수</h3>' +
@@ -555,6 +564,8 @@
       '<h3>1. 핵심 키워드</h3>' +
       '<div class="kw"><span class="' + S.EL_CLASS[de] + '">' + S.EL_KO[de] + ' 일간 · ' + S.ganji(r.day).replace(/\(.*\)/, '') + '</span><span>' + st.level + '</span><span>' + A.gyeok[0] + '</span><span>' + sg.name + '</span><span>생명수 ' + lp + ' · ' + n.name.replace(/ \(.*\)/, '') + '</span></div>' +
       '<p>' + SD.ILJU[A.dayIdx] + '. ' + harmony + '</p>' +
+      (RO.WEST_EAST ? '<p>' + RO.WEST_EAST[z.el][r.day.s] + '</p>' : '') +
+      (RO.NUM_EL ? '<p>' + RO.NUM_EL[de][reduce(lp) - 1] + '</p>' : '') +
       '<h3>2. 강점</h3><ul class="tree">' +
       '<li><b>사주:</b> ' + EL_STRENGTH[de] + ' 특히 ' + S.EL_KO[strong] + ' 기운이 넉넉해 ' + EL_STRENGTH[strong] + '</li>' +
       '<li><b>격국:</b> ' + A.gyeok[1] + '</li>' +
