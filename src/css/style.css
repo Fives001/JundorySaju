@@ -214,7 +214,38 @@ select.ctl {
 
 select.ctl option { background: #15162a; color: var(--cream); }
 
-input[type="date"].ctl { height: 48px; }
+input[type="date"].ctl {
+  height: 48px;
+  min-height: 48px;
+  max-height: 48px;
+  overflow: hidden;
+  white-space: nowrap;
+  /* iOS Safari renders date inputs with its own inline-block + extra line box, which made the field two lines tall. */
+  -webkit-appearance: none;
+  appearance: none;
+  padding-top: 0;
+  padding-bottom: 0;
+  line-height: 46px;
+  text-align: left;
+}
+input[type="date"].ctl::-webkit-date-and-time-value {
+  min-height: 0;
+  height: 20px;
+  line-height: 20px;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  white-space: nowrap;
+}
+input[type="date"].ctl::-webkit-datetime-edit,
+input[type="date"].ctl::-webkit-datetime-edit-fields-wrapper {
+  display: inline-block;
+  padding: 0;
+  margin: 0;
+  line-height: 20px;
+  white-space: nowrap;
+}
+input[type="date"].ctl::-webkit-calendar-picker-indicator { margin: 0; padding: 0; }
 
 .row {
   display: flex;
