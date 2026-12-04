@@ -85,22 +85,24 @@
       if (!d2) { err('상대방의 생년월일을 입력해 주세요.'); $('p2Birth').focus(); return; }
     }
 
+    var g1 = document.querySelector('input[name="p1Gender"]:checked').value;
+    var g2 = mode === 'famous' ? picked.gender : document.querySelector('input[name="p2Gender"]:checked').value;
     var a = Saju.calc(d1.y, d1.m, d1.d, null);
     var b = Saju.calc(d2.y, d2.m, d2.d, null);
-    var r = Saju.compat(a, b);
+    var r = Saju.compatDetail(a, b, { n1: n1, n2: n2, d1: d1, d2: d2, g1: g1, g2: g2 });
     var deg = Math.round(r.score * 3.6);
 
     var out = $('compatResult');
     out.innerHTML =
-      '<div class="result-head"><h2>' + esc(n1) + ' ♡ ' + esc(n2) + '</h2><p>두 사람의 일주와 띠로 본 궁합</p></div>' +
+      '<div class="result-head"><h2>' + esc(n1) + ' ♡ ' + esc(n2) + '</h2><p>사주·별자리·수비학으로 본 두 사람의 궁합</p></div>' +
       '<div class="score"><div class="ring" style="background:conic-gradient(#d4af37 0 ' + deg + 'deg, rgba(255,255,255,0.06) ' + deg + 'deg 360deg)"><span>' + r.score + '</span></div>' +
       '<div class="grade">' + r.grade + '</div></div>' +
       '<div class="duo">' +
       '<div class="chip"><div class="k">' + esc(n1) + '</div><div class="v">일주 ' + Saju.ganji(a.day) + '<br>' + Saju.ANIMALS[a.year.b] + '띠 · ' + Saju.zodiac(d1.m, d1.d, d1.y) + '</div></div>' +
       '<div class="chip"><div class="k">' + esc(n2) + '</div><div class="v">일주 ' + Saju.ganji(b.day) + '<br>' + Saju.ANIMALS[b.year.b] + '띠 · ' + Saju.zodiac(d2.m, d2.d, d2.y) + '</div></div>' +
       '</div>' +
-      '<div class="block"><h4>풀이</h4>' + r.notes.map(function (t) { return '<p style="margin-bottom:8px">' + t + '</p>'; }).join('') + '</div>' +
-      '<p class="note">※ 태어난 시간 없이 년·월·일 기준으로 본 간단 궁합입니다.</p>';
+      '<article class="prose compat-prose">' + r.html + '</article>' +
+      '<p class="note">※ 태어난 시간 없이 년·월·일 기준으로 본 궁합이며, 재미와 참고용입니다. 이름이 입력되지 않은 경우 "나"와 "상대방"으로 표시합니다.</p>';
     out.classList.remove('hidden');
     out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });

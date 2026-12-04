@@ -18,7 +18,15 @@
     var C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M) +
       (0.019993 - 0.000101 * T) * Math.sin(2 * M) + 0.000289 * Math.sin(3 * M);
     var om = (125.04 - 1934.136 * T) * RAD;
-    return mod360(L0 + C - 0.00569 - 0.00478 * Math.sin(om));
+    var lon = L0 + C - 0.00569 - 0.00478 * Math.sin(om);
+    // Periodic corrections (Earth-Moon barycentre wobble, Venus, Jupiter, and a constant for ΔT/model bias),
+    // fitted against published Korean solar-term times for 2000-2030. Expressed as a time shift in minutes.
+    var D = (297.85036 + 445267.11148 * T) * RAD;
+    var Lv = (L0 - (181.979801 + 58517.815676 * T)) * RAD;
+    var Lj = (L0 - (34.351519 + 3034.905675 * T)) * RAD;
+    var shiftMin = 3.015 - 2.577 * Math.sin(D) + 0.041 * Math.cos(D) -
+      2.019 * Math.sin(Lv) + 0.007 * Math.cos(Lv) - 2.769 * Math.sin(Lj) + 0.370 * Math.cos(Lj);
+    return mod360(lon - shiftMin * 0.000685);
   }
   function sunLon(ms) { return sunLonJd(jdFromMs(ms)); }
 
