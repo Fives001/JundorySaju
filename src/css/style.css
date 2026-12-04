@@ -1163,3 +1163,7 @@ input[type="date"].ctl::-webkit-calendar-picker-indicator { margin: 0 0 0 auto; 
     font-size: 15px;
   }
 }
+
+/* typed date field */
+.date-text { margin-top: 8px; font-size: 16px; letter-spacing: .04em; }
+.date-text.bad { border-color: #e8705a; }
