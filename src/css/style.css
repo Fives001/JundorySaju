@@ -1165,5 +1165,10 @@ input[type="date"].ctl::-webkit-calendar-picker-indicator { margin: 0 0 0 auto; 
 }
 
 /* typed date field */
-.date-input { font-size: 16px; letter-spacing: .04em; min-width: 0; }
+.date-wrap { position: relative; flex: 1; min-width: 0; }
+.date-input { font-size: 16px; letter-spacing: .04em; min-width: 0; width: 100%; padding-right: 48px; }
+.date-icon { position: absolute; right: 0; top: 0; width: 46px; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 18px; pointer-events: none; }
+/* invisible native date input stacked on the icon: tapping it opens the OS calendar */
+input.date-pick { position: absolute; right: 0; top: 0; width: 46px; height: 100%; opacity: 0; padding: 0; border: 0; margin: 0; cursor: pointer; font-size: 16px; }
+input.date-pick::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; cursor: pointer; }
 .date-input.bad { border-color: #e8705a; }
