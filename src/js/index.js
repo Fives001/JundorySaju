@@ -10,6 +10,24 @@
     errBox.classList.remove('hidden');
   }
 
+  // Prefill from the profile remembered in this browser.
+  function prefill() {
+    var p = window.Profile && Profile.read();
+    if (!p) return;
+    if (p.name) f.name.value = p.name;
+    if (p.birth_date) f.birth_date.value = p.birth_date;
+    if (p.birth_type) f.birth_type.value = p.birth_type;
+    if (p.birth_time !== undefined && p.birth_time !== null) f.birth_time.value = p.birth_time;
+    if (p.gender) {
+      var rb = form.querySelector('input[name="gender"][value="' + p.gender + '"]');
+      if (rb) rb.checked = true;
+    }
+    Profile.note(form.querySelector('button[type="submit"]') || form.lastElementChild, function () {
+      form.reset();
+    });
+  }
+  prefill();
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     errBox.classList.add('hidden');
@@ -22,6 +40,7 @@
     var lunar = f.birth_type.value === 'lunar';
     var gender = form.querySelector('input[name="gender"]:checked').value;
     var r = Saju.calc(dt.y, dt.m, dt.d, hour === '' ? null : hour);
+    Profile.save({ name: name, birth_date: f.birth_date.value, birth_type: f.birth_type.value, birth_time: hour, gender: gender });
 
     var hourText = hour === '' ? '시간 모름' : Saju.HOURS[+hour];
     result.innerHTML =

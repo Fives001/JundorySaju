@@ -64,6 +64,23 @@
     if (c0) pick(c0);
   }
 
+  // "나의 정보" is prefilled from the profile saved on the main page (and saved back when you run a match).
+  function loadProfile() {
+    var p = Profile.read();
+    if (!p) return;
+    if (p.name) $('p1Name').value = p.name;
+    if (p.birth_date) $('p1Birth').value = p.birth_date;
+    if (p.gender) {
+      var rb = document.querySelector('input[name="p1Gender"][value="' + p.gender + '"]');
+      if (rb) rb.checked = true;
+    }
+    Profile.note($('p1Birth').closest('.panel').querySelector('.radios').parentNode, function () {
+      $('p1Name').value = '';
+      $('p1Birth').value = '';
+    });
+  }
+  loadProfile();
+
   function err(msg) {
     $('compatError').textContent = msg;
     $('compatError').classList.remove('hidden');
@@ -86,6 +103,8 @@
     }
 
     var g1 = document.querySelector('input[name="p1Gender"]:checked').value;
+    Profile.save({ name: $('p1Name').value.trim(), birth_date: $('p1Birth').value, gender: g1 });
+    Profile.note($('p1Birth').closest('.panel').querySelector('.radios').parentNode);
     var g2 = mode === 'famous' ? picked.gender : document.querySelector('input[name="p2Gender"]:checked').value;
     var a = Saju.calc(d1.y, d1.m, d1.d, null);
     var b = Saju.calc(d2.y, d2.m, d2.d, null);
