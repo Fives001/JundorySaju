@@ -149,6 +149,23 @@
     });
   }
 
+  // Avatar markup for a celebrity: Wikimedia Commons thumbnail if known, otherwise the first letter.
+  function photoUrl(c, w) {
+    var ph = window.CELEB_PHOTOS && window.CELEB_PHOTOS[c.id];
+    return ph ? 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(ph.file) + '?width=' + (w || 240) : null;
+  }
+  function avatarInner(c, w) {
+    var letter = esc(c.name.charAt(0));
+    var url = photoUrl(c, w);
+    if (!url) return letter;
+    return '<img src="' + url + '" alt="' + esc(c.name) + '" loading="lazy" referrerpolicy="no-referrer" data-letter="' + letter + '" onerror="this.replaceWith(this.dataset.letter)">';
+  }
+  function photoCredit(c) {
+    var ph = window.CELEB_PHOTOS && window.CELEB_PHOTOS[c.id];
+    if (!ph) return '';
+    return '사진: ' + esc(ph.artist) + ' · ' + esc(ph.license) + ' · <a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(ph.file.replace(/ /g, '_')) + '" target="_blank" rel="noopener">Wikimedia Commons</a>';
+  }
+
   function pillarHtml(label, p) {
     if (!p) {
       return '<div class="pillar unknown"><div class="pl">' + label + '</div>' +
@@ -269,6 +286,8 @@
     compat: compat,
     ganji: ganji,
     esc: esc,
+    avatarInner: avatarInner,
+    photoCredit: photoCredit,
     zodiac: zodiac,
     lifePath: lifePath,
     HOURS: HOURS,

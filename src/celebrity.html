@@ -46,7 +46,7 @@
       body.innerHTML =
         '<a class="back" href="celebrities.html">← 유명인 목록</a>' +
         '<section class="profile-card">' +
-        '<div class="av">' + esc(c.name.charAt(0)) + '</div>' +
+        '<div class="av">' + Saju.avatarInner(c, 300) + '</div>' +
         '<div class="pc-body">' +
         '<h2>' + esc(c.name) + '</h2>' +
         '<div class="en">' + esc(c.en) + '</div>' +
@@ -55,6 +55,7 @@
         '<p class="ds">' + esc(c.desc) + '</p>' +
         '<a class="btn-ghost" href="compatibility.html?celeb=' + encodeURIComponent(c.id) + '">♡ 이 사람과 궁합 보기</a>' +
         '</div></section>' +
+        (Saju.photoCredit(c) ? '<p class="photo-credit">' + Saju.photoCredit(c) + '</p>' : '') +
         Saju.tabsHtml(r, dt, { name: c.name, lunar: false, gender: c.gender });
     })();
   </script>

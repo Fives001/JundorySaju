@@ -22,7 +22,7 @@
     $('suggest').classList.add('hidden');
     $('celebSearch').value = c.name;
     var box = $('picked');
-    box.innerHTML = '<div class="av">' + esc(c.name.charAt(0)) + '</div>' +
+    box.innerHTML = '<div class="av">' + Saju.avatarInner(c, 120) + '</div>' +
       '<div><div class="who">' + esc(c.name) + '</div><div class="when">' + esc(c.date) + ' · ' + esc(c.gender) + ' · ' + esc(c.cat) + '</div></div>';
     box.classList.remove('hidden');
   }

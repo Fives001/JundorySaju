@@ -11,7 +11,7 @@
 
   function card(c) {
     return '<a class="celeb" href="celebrity.html?id=' + encodeURIComponent(c.id) + '">' +
-      '<div class="pic">' + esc(c.name.charAt(0)) + '</div>' +
+      '<div class="pic">' + Saju.avatarInner(c, 360) + '</div>' +
       '<div class="info">' +
       '<div class="nm">' + esc(c.name) + '</div>' +
       '<div class="en">' + esc(c.en) + '</div>' +
