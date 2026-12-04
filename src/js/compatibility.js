@@ -96,8 +96,8 @@
       '<div class="score"><div class="ring" style="background:conic-gradient(#d4af37 0 ' + deg + 'deg, rgba(255,255,255,0.06) ' + deg + 'deg 360deg)"><span>' + r.score + '</span></div>' +
       '<div class="grade">' + r.grade + '</div></div>' +
       '<div class="duo">' +
-      '<div class="chip"><div class="k">' + esc(n1) + '</div><div class="v">일주 ' + Saju.ganji(a.day) + '<br>' + Saju.ANIMALS[a.year.b] + '띠 · ' + Saju.zodiac(d1.m, d1.d) + '</div></div>' +
-      '<div class="chip"><div class="k">' + esc(n2) + '</div><div class="v">일주 ' + Saju.ganji(b.day) + '<br>' + Saju.ANIMALS[b.year.b] + '띠 · ' + Saju.zodiac(d2.m, d2.d) + '</div></div>' +
+      '<div class="chip"><div class="k">' + esc(n1) + '</div><div class="v">일주 ' + Saju.ganji(a.day) + '<br>' + Saju.ANIMALS[a.year.b] + '띠 · ' + Saju.zodiac(d1.m, d1.d, d1.y) + '</div></div>' +
+      '<div class="chip"><div class="k">' + esc(n2) + '</div><div class="v">일주 ' + Saju.ganji(b.day) + '<br>' + Saju.ANIMALS[b.year.b] + '띠 · ' + Saju.zodiac(d2.m, d2.d, d2.y) + '</div></div>' +
       '</div>' +
       '<div class="block"><h4>풀이</h4>' + r.notes.map(function (t) { return '<p style="margin-bottom:8px">' + t + '</p>'; }).join('') + '</div>' +
       '<p class="note">※ 태어난 시간 없이 년·월·일 기준으로 본 간단 궁합입니다.</p>';

@@ -28,7 +28,7 @@
       '<div class="result-head"><h2>' + Saju.esc(name) + '님의 사주</h2>' +
       '<p>' + dt.y + '년 ' + dt.m + '월 ' + dt.d + '일 (' + (lunar ? '음력' : '양력') + ') · ' + gender + ' · ' + hourText + '</p>' +
       '<p>일주 ' + Saju.ganji(r.day) + '</p></div>' +
-      Saju.tabsHtml(r, dt, { name: name, lunar: lunar }) +
+      Saju.tabsHtml(r, dt, { name: name, lunar: lunar, gender: gender }) +
       (lunar ? '<p class="note">※ 음력 날짜는 이 버전에서 양력으로 변환하지 않고 그대로 계산합니다. 정확한 풀이를 원하시면 양력 날짜로 입력해 주세요.</p>' : '') +
       '<div class="actions"><button type="button" class="btn-ghost" id="again">다시 보기</button>' +
       '<a class="btn-ghost" href="compatibility.html">궁합 보러 가기</a></div>';

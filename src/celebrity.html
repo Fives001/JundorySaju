@@ -24,7 +24,12 @@
   </div>
 
   <script src="js/data.js"></script>
+  <script src="js/ephemeris.js"></script>
   <script src="js/saju.js"></script>
+  <script src="js/data-saju.js"></script>
+  <script src="js/data-star.js"></script>
+  <script src="js/data-num.js"></script>
+  <script src="js/analysis.js"></script>
   <script src="js/reading.js"></script>
   <script>
     (function () {
@@ -50,7 +55,7 @@
         '<p class="ds">' + esc(c.desc) + '</p>' +
         '<a class="btn-ghost" href="compatibility.html?celeb=' + encodeURIComponent(c.id) + '">♡ 이 사람과 궁합 보기</a>' +
         '</div></section>' +
-        Saju.tabsHtml(r, dt, { name: c.name, lunar: false });
+        Saju.tabsHtml(r, dt, { name: c.name, lunar: false, gender: c.gender });
     })();
   </script>
 </body>

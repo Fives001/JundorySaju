@@ -1111,3 +1111,13 @@ input[type="date"].ctl::-webkit-calendar-picker-indicator { margin: 0; padding: 
   .profile { flex-direction: column; text-align: center; }
   .profile .tags { justify-content: center; }
 }
+
+/* ---------- Detailed reading: tables and notices ---------- */
+.tbl-wrap { overflow-x: auto; margin: 10px 0 14px; -webkit-overflow-scrolling: touch; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.5; min-width: 360px; }
+.tbl th, .tbl td { padding: 8px 8px; text-align: center; border: 1px solid var(--line); vertical-align: middle; }
+.tbl th { color: var(--gold); background: rgba(212, 175, 55, 0.08); font-weight: 600; white-space: nowrap; }
+.tbl td:first-child { color: #8a7a5a; white-space: nowrap; }
+.tbl sup { font-size: 9px; color: var(--gold); }
+.prose p.warn { padding: 10px 12px; border: 1px solid rgba(232, 112, 90, 0.45); border-radius: 8px; background: rgba(232, 112, 90, 0.08); }
+.prose p.muted { color: #8a7a5a; font-size: 12.5px; }

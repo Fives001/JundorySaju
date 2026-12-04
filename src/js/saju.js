@@ -1,5 +1,6 @@
 // Four-pillars (사주팔자) calculator and shared result rendering.
 (function () {
+  var E = window.Ephem;
   var STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
   var STEMS_KO = ['갑', '을', '병', '정', '무', '기', '경', '신', '임', '계'];
   var BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
@@ -48,33 +49,48 @@
     return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
   }
 
-  // Approximate start dates of the 12 solar-term months (절기): 소한, 입춘, 경칩 … 대설.
-  var TERMS = [[1, 6], [2, 4], [3, 6], [4, 5], [5, 6], [6, 6], [7, 7], [8, 8], [9, 8], [10, 8], [11, 7], [12, 7]];
-
   function pillar(stem, branch) {
     return { s: stem, b: branch };
   }
 
+  // Clock hour (KST) used as the representative instant of a 시진 (자시 = 00:00, 축시 = 02:00 …).
+  function hourClock(hourIdx) {
+    if (hourIdx === null || hourIdx === undefined || hourIdx === '') return null;
+    return Number(hourIdx) * 2;
+  }
+
+  // Exact four pillars. Month and year boundaries use the real instant of the solar terms (절기, KST).
   function calc(y, m, d, hourIdx) {
-    var sy = (m < 2 || (m === 2 && d < 4)) ? y - 1 : y;
+    var hc = hourClock(hourIdx);
+    var t = E.kstMs(y, m, d, hc === null ? 12 : hc, 0);
+    var lon = E.sunLon(t);
+    var sy = (lon >= 270 && lon < 315 && m <= 2) ? y - 1 : y;
     var yIdx = mod(sy - 4, 60);
     var year = pillar(yIdx % 10, yIdx % 12);
 
-    var mBranch = 0; // before 소한 → 子 month
-    for (var i = TERMS.length - 1; i >= 0; i--) {
-      var t = TERMS[i];
-      if (m > t[0] || (m === t[0] && d >= t[1])) { mBranch = (i + 1) % 12; break; }
-    }
+    var mi = Math.floor(E.mod360(lon - 315) / 30); // 0 = 인월 … 11 = 축월
+    var mBranch = (mi + 2) % 12;
     var tigerStem = mod((year.s % 5) * 2 + 2, 10);
-    var month = pillar(mod(tigerStem + mod(mBranch - 2, 12), 10), mBranch);
+    var month = pillar(mod(tigerStem + mi, 10), mBranch);
 
     var dIdx = mod(jdn(y, m, d) + 49, 60);
     var day = pillar(dIdx % 10, dIdx % 12);
 
     var hour = null;
-    if (hourIdx !== null && hourIdx !== undefined && hourIdx !== '') {
+    if (hc !== null) {
       var h = Number(hourIdx);
       hour = pillar(mod((day.s % 5) * 2 + h, 10), h);
+    }
+
+    // Is the answer ambiguous because a solar term falls inside the unknown/known time window?
+    var from = hc === null ? E.kstMs(y, m, d, 0, 0) : E.kstMs(y, m, d, hc, 0) - 3600000;
+    var to = hc === null ? E.kstMs(y, m, d, 23, 59) : E.kstMs(y, m, d, hc, 0) + 3600000;
+    var ambiguous = null;
+    if (E.monthIndex(from) !== E.monthIndex(to)) {
+      var tm = E.monthStart(to);
+      var tp = E.kstParts(tm);
+      var termNo = mod(E.monthIndex(to) * 2 + 2, 24);
+      ambiguous = { ms: tm, hh: tp.hh, mm: tp.mm, name: E.TERM_NAMES[termNo], known: hc !== null };
     }
 
     var counts = [0, 0, 0, 0, 0];
@@ -84,7 +100,7 @@
       counts[BRANCH_EL[p.b]]++;
     });
 
-    return { year: year, month: month, day: day, hour: hour, counts: counts };
+    return { year: year, month: month, day: day, hour: hour, counts: counts, t: t, lon: lon, ambiguous: ambiguous };
   }
 
   function parseDate(str) {
@@ -93,15 +109,28 @@
     return { y: +m[1], m: +m[2], d: +m[3] };
   }
 
-  function zodiac(m, d) {
-    var signs = [
-      ['염소자리', 1, 19], ['물병자리', 2, 18], ['물고기자리', 3, 20], ['양자리', 4, 19],
-      ['황소자리', 5, 20], ['쌍둥이자리', 6, 21], ['게자리', 7, 22], ['사자자리', 8, 22],
-      ['처녀자리', 9, 22], ['천칭자리', 10, 23], ['전갈자리', 11, 22], ['사수자리', 12, 21]
-    ];
-    var s = signs[m - 1];
-    if (d <= s[2]) return s[0];
-    return signs[m % 12][0];
+  var SIGN_NAMES = ['양자리', '황소자리', '쌍둥이자리', '게자리', '사자자리', '처녀자리', '천칭자리', '전갈자리', '사수자리', '염소자리', '물병자리', '물고기자리'];
+
+  // Real sun sign from the Sun's ecliptic longitude. Also reports whether the birth day is a cusp day.
+  function sunSign(y, m, d, hourIdx) {
+    var hc = hourClock(hourIdx);
+    var t = E.kstMs(y, m, d, hc === null ? 12 : hc, 0);
+    var lon = E.sunLon(t);
+    var idx = Math.floor(lon / 30);
+    var a = E.kstMs(y, m, d, 0, 0), b = E.kstMs(y, m, d, 23, 59);
+    var cusp = null;
+    if (Math.floor(E.sunLon(a) / 30) !== Math.floor(E.sunLon(b) / 30)) {
+      var boundary = (Math.floor(E.sunLon(b) / 30)) * 30;
+      var tm = E.findLon(boundary, a, 1);
+      var tp = E.kstParts(tm);
+      cusp = { from: Math.floor(E.sunLon(a) / 30), to: Math.floor(E.sunLon(b) / 30), hh: tp.hh, mm: tp.mm, ms: tm, known: hc !== null };
+    }
+    return { index: idx, name: SIGN_NAMES[idx], deg: lon - idx * 30, lon: lon, cusp: cusp };
+  }
+
+  // Sign name only (compat. helper). Pass the year for the exact astronomical boundary.
+  function zodiac(m, d, y) {
+    return sunSign(y || 2000, m, d, null).name;
   }
 
   function lifePath(y, m, d) {
@@ -162,7 +191,7 @@
       '<div class="block"><h4>기운의 균형</h4><p>가장 강한 기운은 <b class="' + EL_CLASS[strong] + '">' + EL_KO[strong] + '</b>, 가장 약한 기운은 <b class="' + EL_CLASS[weak] + '">' + EL_KO[weak] + '</b>입니다. ' + EL_ADVICE[weak] + '</p></div>' +
       '<div class="block"><div class="chips">' +
       '<div class="chip"><div class="k">띠</div><div class="v">' + ANIMALS[r.year.b] + '띠</div></div>' +
-      '<div class="chip"><div class="k">별자리</div><div class="v">' + zodiac(dt.m, dt.d) + '</div></div>' +
+      '<div class="chip"><div class="k">별자리</div><div class="v">' + zodiac(dt.m, dt.d, dt.y) + '</div></div>' +
       '<div class="chip"><div class="k">수비학</div><div class="v">' + lifePath(dt.y, dt.m, dt.d) + '번</div></div>' +
       '</div></div>' + SOURCE_HTML;
   }
@@ -171,16 +200,17 @@
   var SOURCE_HTML =
     '<details class="source"><summary>계산 기준 · 풀이 출처 (사주명리 · 별자리 · 수비학 · 종합분석)</summary><ul>' +
     '<li><b>외부 데이터베이스를 쓰지 않습니다.</b> 모든 값은 브라우저 안에서 전통 명리학의 60갑자 공식으로 직접 계산합니다.</li>' +
-    '<li><b>년주</b>: 입춘(2월 4일경)을 한 해의 시작으로 보고 (년 − 4) ÷ 60의 나머지로 정합니다.</li>' +
-    '<li><b>월주</b>: 12절기(소한·입춘·경칩…대설)의 평균 날짜로 월지를 정하고, 월간은 년간에 따른 연두법(年頭法)으로 정합니다. 실제 절입 시각은 해마다 하루 정도 다를 수 있습니다.</li>' +
+    '<li><b>년주</b>: 태양 황경이 315°가 되는 입춘의 실제 시각(한국 표준시)을 한 해의 시작으로 보고, (년 − 4) ÷ 60의 나머지로 정합니다.</li>' +
+    '<li><b>월주</b>: 태양의 실제 황경(Meeus 근사식)으로 12절기(소한·입춘·경칩…대설)의 입기 시각을 계산해 월지를 정하고, 월간은 년간에 따른 연두법(年頭法)으로 정합니다. 절기 시각의 오차는 수 분 이내이며, 절기와 출생 시각이 거의 겹치는 날은 별도로 안내합니다. 1954~61년 한국 표준시 변경과 서머타임은 반영하지 않습니다.</li>' +
     '<li><b>일주</b>: 율리우스 적일(Julian Day Number)로 날짜를 이어 세어, 2000년 1월 1일 = 무오(戊午)일을 기준으로 60일 주기를 맞춥니다.</li>' +
     '<li><b>시주</b>: 일간에 따른 시두법(時頭法, 갑기일 갑자시…)으로 정합니다. 자시는 23시부터로 보며, 야자시는 구분하지 않습니다.</li>' +
     '<li><b>음력</b>: 이 버전은 음력을 양력으로 바꾸지 않습니다. 정확한 결과를 원하시면 양력으로 입력해 주세요.</li>' +
+    '<li><b>시주 경계</b>: 자시는 23시~01시로 보고 같은 날의 일주를 씁니다(야자시·조자시는 구분하지 않음).</li>' +
     '<li><b>풀이 문장 (4개 탭 공통)</b>: 특정 책, 웹사이트, 데이터베이스나 AI 서비스에서 가져온 글이 아닙니다. 아래의 널리 알려진 일반 규칙을 바탕으로 이 사이트가 직접 쓴 참고용 글이며, 같은 생년월일에는 항상 같은 글이 나옵니다.</li>' +
-    '<li><b>☯ 사주명리 탭</b>: 오행의 상생(목→화→토→금→수)·상극 관계와 음양으로 십신(비견·겁재·식신·상관·편재·정재·편관·정관·편인·정인)을 정하는 명리학의 기본 규칙을 씁니다. 지지의 십신은 지장간을 따지지 않고 지지의 대표 오행과 음양으로 간단히 봅니다. 올해 운세는 올해 천간이 일간에게 어떤 십신인지로 풉니다.</li>' +
-    '<li><b>✦ 별자리 탭</b>: 서양 점성술의 태양 별자리 기준입니다. 별자리 날짜 경계는 흔히 쓰는 평균 날짜라 해마다 하루 정도 다를 수 있고, 원소(불·흙·공기·물), 성질(활동·고정·변통), 수호성은 전통적으로 쓰이는 분류입니다. 성격·궁합·행운의 색과 요일 문장은 일반적인 해석을 바탕으로 직접 쓴 글입니다.</li>' +
-    '<li><b>∞ 수비학 탭</b>: 피타고라스식 수비학 방식으로 생년월일의 숫자를 모두 더해 한 자리로 줄입니다(11·22·33은 마스터 넘버로 남김). 생일수는 태어난 날, 개인년수는 태어난 월 + 일 + 올해 연도로 계산합니다. 숫자별 의미 문장은 일반적인 해석을 바탕으로 직접 쓴 글입니다.</li>' +
-    '<li><b>◈ 종합분석 탭</b>: 새 데이터 없이 위 세 탭의 결과(일간 오행, 가장 강하고 약한 오행, 별자리, 생명수)를 정해진 규칙으로 조합합니다. 행운의 색·방향·숫자는 부족한 오행에 오행 배속(예: 목 = 초록색·동쪽·3, 8)을 맞춘 것입니다.</li>' +
+    '<li><b>☯ 사주명리 탭</b>: 전통 명리학의 표준 표를 씁니다. 지장간(여기·중기·정기), 12운성(장생~양), 납음오행 30종, 신살(천을귀인·문창귀인·도화·역마·화개·공망·양인·괴강), 합·충·형·해·파, 십신, 신강·신약(월령과 지장간의 가중치 계산), 격국(월지 정기), 억부·조후에 따른 용신 후보, 대운(양남음녀 순행·음남양녀 역행, 절기까지 일수 ÷ 3), 세운을 계산합니다. 학파에 따라 해석이 다를 수 있는 항목은 가장 널리 쓰이는 방식을 택했습니다.</li>' +
+    '<li><b>✦ 별자리 탭</b>: 서양 점성술의 태양 별자리 기준이며, 태양의 실제 황경으로 판정하므로 경계일(별자리가 바뀌는 날)도 해마다 정확히 구분합니다. 원소(불·흙·공기·물), 성질(활동·고정·변통), 수호성, 데칸(10° 단위), 별자리 간 각도(합·육분·사각·삼각·대립)에 따른 궁합 점수는 전통적인 분류를 따릅니다. 문장은 일반적인 해석을 바탕으로 직접 쓴 글입니다.</li>' +
+    '<li><b>∞ 수비학 탭</b>: 피타고라스식 수비학 방식으로 생년월일의 숫자를 모두 더해 한 자리로 줄입니다(11·22·33은 마스터 넘버로 남김). 생명수·생일수 외에 인생의 4단계(피너클과 도전수), 부족한 숫자, 카르마 수(13·14·16·19), 개인년수·개인월수를 계산합니다. 문장은 일반적인 해석을 바탕으로 직접 쓴 글입니다.</li>' +
+    '<li><b>◈ 종합분석 탭</b>: 위 세 탭의 결과(일간 오행, 신강·신약, 격국, 별자리, 생명수, 올해 운)를 정해진 규칙으로 조합합니다. 행운의 색·방향·숫자는 용신 오행에 오행 배속(예: 목 = 초록색·동쪽·3, 8)을 맞춘 것입니다.</li>' +
     '<li><b>참고 사항</b>: 모든 풀이는 재미와 참고용이며 전문 상담을 대신하지 않습니다.</li>' +
     '<li><b>유명인 생년월일</b>: 공개된 프로필 정보이며, 출생 시간은 공개되지 않아 시주를 비워 둡니다.</li>' +
     '</ul></details>';
@@ -231,6 +261,9 @@
 
   window.Saju = {
     calc: calc,
+    sunSign: sunSign,
+    SIGN_NAMES: SIGN_NAMES,
+    jdn: jdn,
     parseDate: parseDate,
     readingHtml: readingHtml,
     compat: compat,
@@ -249,6 +282,7 @@
     BRANCH_EL: BRANCH_EL,
     EL_SHORT: EL_SHORT,
     EL_CLASS: EL_CLASS,
+    EL_COLOR: EL_COLOR,
     WA: WA,
     EUN: EUN,
     DAY_MASTER: DAY_MASTER,
