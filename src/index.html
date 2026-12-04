@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>사주명리 — 운명을 읽다</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="index.html">☯ 사주명리</a>
+    <ul>
+      <li><a class="active" href="index.html">내 사주</a></li>
+      <li><a href="celebrities.html">유명인</a></li>
+      <li><a href="compatibility.html">궁합</a></li>
+    </ul>
+  </nav>
+
+  <div class="page">
+    <header class="hero">
+      <div class="hero-icon" aria-hidden="true">☯</div>
+      <h1>사주명리</h1>
+      <p class="sub">생년월일시로 읽는 나의 운명</p>
+    </header>
+
+    <main class="card" id="card">
+      <form id="sajuForm" action="index.html" method="post" novalidate>
+        <p class="form-error hidden" id="formError" role="alert"></p>
+        <div class="field">
+          <label class="lbl" for="name">이름</label>
+          <input class="ctl" type="text" id="name" name="name" placeholder="홍길동" required autocomplete="name">
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="birth_date">생년월일</label>
+          <div class="row">
+            <select class="ctl" name="birth_type" aria-label="양력 또는 음력">
+              <option value="solar">양력</option>
+              <option value="lunar">음력</option>
+            </select>
+            <input class="ctl" type="date" id="birth_date" name="birth_date" required min="1900-01-01" max="2100-12-31">
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="lbl">성별</span>
+          <div class="radios">
+            <label><input type="radio" name="gender" value="남" checked><span>남</span></label>
+            <label><input type="radio" name="gender" value="여"><span>여</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="birth_time">태어난 시간<span class="opt">(선택)</span></label>
+          <select class="ctl" id="birth_time" name="birth_time">
+            <option value="">모름</option>
+            <option value="0">자시 (23:00 ~ 01:00)</option>
+            <option value="1">축시 (01:00 ~ 03:00)</option>
+            <option value="2">인시 (03:00 ~ 05:00)</option>
+            <option value="3">묘시 (05:00 ~ 07:00)</option>
+            <option value="4">진시 (07:00 ~ 09:00)</option>
+            <option value="5">사시 (09:00 ~ 11:00)</option>
+            <option value="6">오시 (11:00 ~ 13:00)</option>
+            <option value="7">미시 (13:00 ~ 15:00)</option>
+            <option value="8">신시 (15:00 ~ 17:00)</option>
+            <option value="9">유시 (17:00 ~ 19:00)</option>
+            <option value="10">술시 (19:00 ~ 21:00)</option>
+            <option value="11">해시 (21:00 ~ 23:00)</option>
+          </select>
+        </div>
+
+        <button class="btn-primary" type="submit">사주 보기</button>
+      </form>
+
+      <section class="result hidden" id="result" aria-live="polite"></section>
+    </main>
+
+    <footer class="foot">
+      <p>© 2026 사주명리</p>
+    </footer>
+  </div>
+
+  <script src="js/saju.js"></script>
+  <script src="js/reading.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

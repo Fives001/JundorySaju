@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>사주명리 — 운명을 읽다</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="index.html">☯ 사주명리</a>
+    <ul>
+      <li><a href="index.html">내 사주</a></li>
+      <li><a href="celebrities.html">유명인</a></li>
+      <li><a class="active" href="compatibility.html">궁합</a></li>
+    </ul>
+  </nav>
+
+  <div class="compat-page">
+    <div class="wrap narrow">
+      <h2 class="sec-title">♡ 궁합</h2>
+      <p class="sec-sub">두 사람의 사주로 보는 운명적 궁합</p>
+
+      <div class="panels">
+        <section class="panel">
+          <h3>🌙 나의 정보</h3>
+          <div class="field">
+            <label class="lbl" for="p1Name">이름</label>
+            <input class="ctl" type="text" id="p1Name" placeholder="이름 입력" autocomplete="name">
+          </div>
+          <div class="field">
+            <label class="lbl" for="p1Birth">생년월일</label>
+            <input class="ctl" type="date" id="p1Birth" min="1900-01-01" max="2100-12-31">
+          </div>
+          <div class="field">
+            <span class="lbl">성별</span>
+            <div class="radios">
+              <label><input type="radio" name="p1Gender" value="남" checked><span>남</span></label>
+              <label><input type="radio" name="p1Gender" value="여"><span>여</span></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h3>☀ 상대방 정보</h3>
+          <div class="toggle" role="tablist">
+            <button type="button" class="on" id="btnFamous" role="tab" aria-selected="true">유명인 선택</button>
+            <button type="button" id="btnManual" role="tab" aria-selected="false">직접 입력</button>
+          </div>
+
+          <div id="famousBox">
+            <div class="field">
+              <label class="lbl" for="celebSearch">유명인 검색</label>
+              <input class="ctl" type="text" id="celebSearch" placeholder="이름으로 검색…" autocomplete="off">
+              <ul class="suggest hidden" id="suggest"></ul>
+              <div class="picked hidden" id="picked"></div>
+            </div>
+          </div>
+
+          <div id="manualBox" class="hidden">
+            <div class="field">
+              <label class="lbl" for="p2Name">이름</label>
+              <input class="ctl" type="text" id="p2Name" placeholder="이름 입력">
+            </div>
+            <div class="field">
+              <label class="lbl" for="p2Birth">생년월일</label>
+              <input class="ctl" type="date" id="p2Birth" min="1900-01-01" max="2100-12-31">
+            </div>
+            <div class="field">
+              <span class="lbl">성별</span>
+              <div class="radios">
+                <label><input type="radio" name="p2Gender" value="남"><span>남</span></label>
+                <label><input type="radio" name="p2Gender" value="여" checked><span>여</span></label>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <button type="button" class="btn-primary compat-go" id="btnCompat">♡ 궁합 분석하기</button>
+      <p class="form-error hidden" id="compatError" role="alert" style="text-align:center;margin-top:14px"></p>
+
+      <section class="card wide result hidden" id="compatResult" aria-live="polite"></section>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/saju.js"></script>
+  <script src="js/compatibility.js"></script>
+</body>
+</html>

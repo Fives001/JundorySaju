@@ -1,0 +1,9 @@
+{
+  "name": "saju-rebuild",
+  "version": "1.0.0",
+  "private": true,
+  "description": "사주명리 static site",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}

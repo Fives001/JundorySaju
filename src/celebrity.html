@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>사주명리 — 운명을 읽다</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="index.html">☯ 사주명리</a>
+    <ul>
+      <li><a href="index.html">내 사주</a></li>
+      <li><a class="active" href="celebrities.html">유명인</a></li>
+      <li><a href="compatibility.html">궁합</a></li>
+    </ul>
+  </nav>
+
+  <div class="page">
+    <main class="profile-wrap" id="body"></main>
+    <footer class="foot">
+      <p>© 2026 사주명리</p>
+    </footer>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/saju.js"></script>
+  <script src="js/reading.js"></script>
+  <script>
+    (function () {
+      var esc = Saju.esc;
+      var id = new URLSearchParams(location.search).get('id');
+      var c = CELEBS.find(function (x) { return x.id === id; });
+      var body = document.getElementById('body');
+      if (!c) {
+        body.innerHTML = '<a class="back" href="celebrities.html">← 유명인 목록</a><p class="empty">유명인을 찾을 수 없습니다.</p>';
+        return;
+      }
+      var dt = Saju.parseDate(c.date);
+      var r = Saju.calc(dt.y, dt.m, dt.d, null);
+      body.innerHTML =
+        '<a class="back" href="celebrities.html">← 유명인 목록</a>' +
+        '<section class="profile-card">' +
+        '<div class="av">' + esc(c.name.charAt(0)) + '</div>' +
+        '<div class="pc-body">' +
+        '<h2>' + esc(c.name) + '</h2>' +
+        '<div class="en">' + esc(c.en) + '</div>' +
+        '<div class="tags"><span class="tag nat">' + esc(c.nat) + '</span><span class="tag cat">' + esc(c.cat) + '</span>' +
+        '<span class="tag date">' + esc(c.date) + ' · ' + esc(c.gender) + '</span></div>' +
+        '<p class="ds">' + esc(c.desc) + '</p>' +
+        '<a class="btn-ghost" href="compatibility.html?celeb=' + encodeURIComponent(c.id) + '">♡ 이 사람과 궁합 보기</a>' +
+        '</div></section>' +
+        Saju.tabsHtml(r, dt, { name: c.name, lunar: false });
+    })();
+  </script>
+</body>
+</html>
