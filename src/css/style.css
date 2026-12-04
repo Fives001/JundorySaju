@@ -1165,5 +1165,5 @@ input[type="date"].ctl::-webkit-calendar-picker-indicator { margin: 0 0 0 auto; 
 }
 
 /* typed date field */
-.date-text { margin-top: 8px; font-size: 16px; letter-spacing: .04em; }
-.date-text.bad { border-color: #e8705a; }
+.date-input { font-size: 16px; letter-spacing: .04em; min-width: 0; }
+.date-input.bad { border-color: #e8705a; }
