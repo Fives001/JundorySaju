@@ -333,6 +333,58 @@
       '<p><b>' + S.ANIMALS[r.year.b] + '띠</b> (' + S.BRANCHES[r.year.b] + '): ' + SD.ANIMAL_TEXT[r.year.b] + '</p>';
   }
 
+  var WEEKDAY = ['일', '월', '화', '수', '목', '금', '토'];
+  function todayTab(r, dt, o) {
+    var name = esc(o.name);
+    var T = S.dailyText;
+    var dd = S.daily(r, { gender: o.gender });
+    var t = dd.today, A = dd.A;
+    var now = dd.now;
+    var g = T.DAY_GOD[t.godStem];
+    var fav = t.fav[0];
+    var thisYear = now.y;
+    var py = pyOf(dt, thisYear);
+    var pm = reduce(py + now.m);
+    var pd = reduce(pm + now.d);
+    var scoreBars = pctBars(['총운', '재물운', '직장·명예', '애정운', '건강운', '학업·창의'], [t.total, t.parts.money, t.parts.work, t.parts.love, t.parts.health, t.parts.study], ['#d4af37', '#c8a050', '#5b8fe0', '#e8705a', '#6fbf73', '#9b7be0'], '점');
+    var relHtml = t.rels.length
+      ? '<ul class="tree">' + t.rels.map(function (x) { return '<li><b>' + x.place + ' ' + S.BRANCHES[x.branch] + ' · ' + x.type + ':</b> ' + T.REL_PLACE[x.place] + ' 쪽에서 ' + T.DAILY_REL[x.type] + '</li>'; }).join('') + '</ul>'
+      : '<p>오늘의 지지는 내 사주의 네 지지와 합·충이 없어 큰 변동 없이 평온하게 흐릅니다.</p>';
+    var hb = dd.hours.best.map(function (x) { return '<b>' + S.HOURS[x.h] + '</b>(' + T.HOUR_RANGE[x.h] + ')'; }).join(', ');
+    var hw = dd.hours.worst;
+    var weekRows = dd.week.map(function (w, i) {
+      var rs = w.res;
+      return [(i === 0 ? '오늘' : rs.m + '/' + rs.d) + ' (' + WEEKDAY[w.weekday] + ')', S.ganji(rs.p), rs.godStem, rs.total + '점', T.DAY_GOD[rs.godStem].head];
+    });
+    var mo = dd.month;
+    var monthText = '<p>이번 달(' + now.m + '월)은 <b>' + S.ganji(mo.p) + '월</b>로, 월간 ' + S.STEMS[mo.p.s] + '은 ' + name + '님에게 <b>' + mo.god + '</b>입니다. ' +
+      T.lowerYear(YEAR_LUCK[mo.god]) + (mo.rels.length ? ' 원국과의 관계: ' + mo.rels.join(', ') + '.' : '') + '</p>';
+    return '' +
+      '<p>' + name + '님의 <b>' + now.y + '년 ' + now.m + '월 ' + now.d + '일(' + WEEKDAY[dd.weekday] + ')</b> 운세입니다. 오늘의 일진은 <b>' + S.ganji(t.p) + '일</b>이며, 날짜의 간지는 모든 사람이 같지만 풀이는 ' + name + '님의 일간(' + S.STEMS_KO[r.day.s] + ')과 사주와의 관계로 달라집니다. 이 탭은 열 때마다 오늘 날짜로 새로 계산됩니다.</p>' +
+      '<hr>' +
+      '<h3>1. 오늘의 한 줄</h3>' +
+      '<p class="advice">“' + g.head + '”</p>' +
+      '<p>오늘의 천간 ' + S.STEMS[t.p.s] + '은 일간에게 <b>' + t.godStem + '</b>, 지지 ' + S.BRANCHES[t.p.b] + '은 <b>' + t.godBranch + '</b>의 기운입니다. ' + g.text + '</p>' +
+      '<ul class="tree"><li><b>하면 좋은 일:</b> ' + g.todo + '</li><li><b>조심할 일:</b> ' + g.dont + '</li></ul>' +
+      '<h3>2. 분야별 운세</h3>' + scoreBars +
+      '<p class="muted">점수는 오늘의 일진이 용신·일간·원국 지지와 맺는 관계로 계산한 값이며, 재미와 참고용입니다.</p>' +
+      (t.notes.length ? '<ul class="tree">' + t.notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>' : '') +
+      '<h3>3. 내 사주와 오늘의 관계</h3>' +
+      '<p>12운성으로 일간은 오늘 <b>' + t.stage + '</b>에 해당합니다. ' + SD.STAGE_TEXT[t.stage] + '</p>' + relHtml +
+      '<h3>4. 오늘의 행운 요소</h3>' +
+      '<div class="chips">' +
+      '<div class="chip"><div class="k">행운의 색</div><div class="v">' + EL_COLOR_NAME[fav] + '</div></div>' +
+      '<div class="chip"><div class="k">행운의 방향</div><div class="v">' + EL_DIR[fav] + '</div></div>' +
+      '<div class="chip"><div class="k">행운의 숫자</div><div class="v">' + EL_NUM[fav] + '</div></div>' +
+      '</div>' +
+      '<p>기운이 좋은 시간대는 ' + hb + '입니다. 중요한 약속이나 결정은 이 시간에 잡아 보세요. 반대로 <b>' + S.HOURS[hw.h] + '</b>(' + T.HOUR_RANGE[hw.h] + ')에는 서두르지 않는 것이 좋습니다.</p>' +
+      '<h3>5. 수비학 — 오늘의 개인일수 ' + pd + '</h3>' +
+      '<p>계산: 개인년수 ' + py + ' → 개인월수 ' + pm + ' → 개인일수 <b>' + pd + '</b>. 오늘은 <b>' + T.PERSONAL_DAY[pd] + '</b>입니다.</p>' +
+      '<h3>6. 이번 달 월운</h3>' + monthText +
+      '<h3>7. 앞으로 7일</h3>' + tbl(['날짜', '일진', '십신', '점수', '흐름'], weekRows) +
+      '<p class="muted">※ 출생 시간과 장소를 반영하는 달 별자리·행성 위치 기반의 일일 별자리 운세는 제공하지 않습니다.</p>';
+  }
+
   function starTab(r, dt, o) {
     var sg = S.sunSign(dt.y, dt.m, dt.d, r.hour ? r.hour.b : null);
     var z = SIGNS[sg.name];
@@ -533,6 +585,7 @@
   }
 
   var TABS = [
+    ['today', '☼', '오늘'],
     ['saju', '☯', '사주명리'],
     ['star', '✦', '별자리'],
     ['num', '∞', '수비학'],
@@ -544,6 +597,7 @@
     var o = opts || {};
     if (!o.name) o.name = '당신';
     var bodies = {
+      today: todayTab(r, dt, o),
       saju: sajuTab(r, dt, o),
       star: starTab(r, dt, o),
       num: numTab(r, dt, o),
