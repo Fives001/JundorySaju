@@ -169,7 +169,7 @@
     var out = $('compatResult');
     out.innerHTML =
       '<div class="result-head"><h2>' + esc(n1) + ' ♡ ' + esc(n2) + '</h2><p>사주·별자리·수비학으로 본 두 사람의 궁합</p></div>' +
-      '<div class="score"><div class="ring" style="background:conic-gradient(#ff7a59 0 ' + deg + 'deg, rgba(120,90,70,0.12) ' + deg + 'deg 360deg)"><span>' + r.score + '</span></div>' +
+      '<div class="score"><div class="ring" style="background:conic-gradient(#0071e3 0 ' + deg + 'deg, rgba(0,0,0,0.08) ' + deg + 'deg 360deg)"><span>' + r.score + '</span></div>' +
       '<div class="grade">' + r.grade + '</div></div>' +
       '<div class="duo">' +
       '<div class="chip"><div class="k">' + esc(n1) + '</div><div class="v">일주 ' + Saju.ganji(a.day) + '<br>' + Saju.ANIMALS[a.year.b] + '띠 · ' + Saju.zodiac(d1.m, d1.d, d1.y) + '</div></div>' +

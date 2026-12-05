@@ -1,41 +1,41 @@
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css");
 /* ---------- Theme tokens (measured from the original) ---------- */
 :root {
-  --bg: #fff6ea;
-  --nav-bg: #fff6eaf0;
-  --gold: #d9482b;
-  --cream: #3a2e2a;
-  --label: #6b5649;
-  --muted: #8a7466;
-  --dim: #b3a396;
-  --dim-2: #8a7466;
-  --dim-3: #8a7466;
+  --bg: #f5f5f7;
+  --nav-bg: rgba(255, 255, 255, 0.8);
+  --gold: #0071e3;
+  --cream: #1d1d1f;
+  --label: #424245;
+  --muted: #6e6e73;
+  --dim: #86868b;
+  --dim-2: #6e6e73;
+  --dim-3: #6e6e73;
   --on-gold: #ffffff;
-  --footer: #b3a396;
-  --field-bg: #ffffff;
+  --footer: #86868b;
+  --field-bg: #fbfbfd;
   --card-bg: #ffffff;
-  --active-bg: rgba(255, 122, 89, 0.13);
+  --active-bg: rgba(0, 113, 227, 0.10);
   --select-bg: #ffffff;
-  --tag-nat: #a8661d;
-  --tag-cat: #6a4fb3;
-  --line: rgba(120, 90, 70, 0.20);
-  --line-soft: rgba(120, 90, 70, 0.12);
-  --font: "Pretendard Variable", Pretendard, "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --tag-nat: #bf4800;
+  --tag-cat: #6e6e73;
+  --line: rgba(0, 0, 0, 0.14);
+  --line-soft: rgba(0, 0, 0, 0.08);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Pretendard Variable", Pretendard, "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   --r-sm: 8px;
   --r: 12px;
-  --r-tag: 12px;
+  --r-tag: 980px;
   --r-card: 18px;
-  --r-lg: 22px;
-  --shadow-card: 0 10px 32px 0 rgba(150, 100, 70, 0.12);
-  --shadow-gold: 0 6px 16px 0 rgba(255, 122, 89, 0.35);
-  --gold-grad: linear-gradient(135deg, #f0603b 0%, #e04a2a 100%);
-  --accent: #ff7a59;
-  --lavender: #c9c2d8;
-  --el-wood: #3f9a52;
+  --r-lg: 18px;
+  --shadow-card: 0 2px 12px 0 rgba(0, 0, 0, 0.06);
+  --shadow-gold: none;
+  --gold-grad: #0071e3;
+  --accent: #0071e3;
+  --lavender: #d2d2d7;
+  --el-wood: #34a853;
   --el-fire: #e8553a;
   --el-earth: #b8821f;
   --el-metal: #8a857c;
-  --el-water: #3f7fd0;
+  --el-water: #0071e3;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -52,9 +52,6 @@ body {
   font-size: 16px;
   color: var(--cream);
   background-color: var(--bg);
-  background-image:
-    radial-gradient(ellipse 60% 55% at 12% 18%, rgba(255, 122, 89, 0.10), transparent 70%),
-    radial-gradient(ellipse 60% 60% at 88% 85%, rgba(160, 140, 220, 0.14), transparent 70%);
   overflow-x: hidden;
 }
 
@@ -204,7 +201,7 @@ a { color: inherit; }
 
 .ctl:focus {
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(255, 122, 89, 0.12);
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.12);
 }
 
 select.ctl {
@@ -318,7 +315,7 @@ input[type="date"].ctl::-webkit-calendar-picker-indicator { margin: 0 0 0 auto; 
   letter-spacing: 1px;
   color: var(--gold);
   background: var(--active-bg);
-  border: 1px solid rgba(255, 122, 89, 0.45);
+  border: 1px solid rgba(0, 113, 227, 0.45);
   border-radius: var(--r);
   text-decoration: none;
   cursor: pointer;
@@ -327,7 +324,7 @@ input[type="date"].ctl::-webkit-calendar-picker-indicator { margin: 0 0 0 auto; 
 .form-error {
   margin: 0 0 14px;
   font-size: 13px;
-  color: #d9482b;
+  color: #0071e3;
 }
 
 /* ---------- Footer ---------- */
@@ -462,7 +459,7 @@ input[type="date"].ctl::-webkit-calendar-picker-indicator { margin: 0 0 0 auto; 
 }
 
 .celeb:hover {
-  border-color: rgba(255, 122, 89, 0.45);
+  border-color: rgba(0, 113, 227, 0.45);
   transform: translateY(-2px);
 }
 
@@ -473,7 +470,7 @@ input[type="date"].ctl::-webkit-calendar-picker-indicator { margin: 0 0 0 auto; 
   aspect-ratio: 1 / 1;
   font-size: 52px;
   color: var(--gold);
-  background: linear-gradient(160deg, #ffe3d3 0%, #fff0dc 55%, #ece4ff 100%);
+  background: #f5f5f7;
 }
 
 .celeb .info { padding: 14px; }
@@ -581,7 +578,7 @@ input[type="date"].ctl::-webkit-calendar-picker-indicator { margin: 0 0 0 auto; 
 .toggle button.on {
   color: var(--gold);
   background: var(--active-bg);
-  border-color: rgba(255, 122, 89, 0.5);
+  border-color: rgba(0, 113, 227, 0.5);
 }
 
 .suggest {
@@ -602,7 +599,7 @@ input[type="date"].ctl::-webkit-calendar-picker-indicator { margin: 0 0 0 auto; 
   color: var(--cream);
   background: transparent;
   border: 0;
-  border-bottom: 1px solid rgba(255, 122, 89, 0.08);
+  border-bottom: 1px solid rgba(0, 113, 227, 0.08);
   cursor: pointer;
   text-align: left;
 }
@@ -617,7 +614,7 @@ input[type="date"].ctl::-webkit-calendar-picker-indicator { margin: 0 0 0 auto; 
   margin-top: 12px;
   padding: 12px;
   background: var(--active-bg);
-  border: 1px solid rgba(255, 122, 89, 0.35);
+  border: 1px solid rgba(0, 113, 227, 0.35);
   border-radius: var(--r);
 }
 
@@ -630,7 +627,7 @@ input[type="date"].ctl::-webkit-calendar-picker-indicator { margin: 0 0 0 auto; 
   flex: none;
   font-size: 20px;
   color: var(--gold);
-  background: linear-gradient(160deg, #ffe3d3 0%, #fff0dc 55%, #ece4ff 100%);
+  background: #f5f5f7;
   border-radius: 50%;
 }
 
@@ -870,7 +867,7 @@ input[type="date"].ctl::-webkit-calendar-picker-indicator { margin: 0 0 0 auto; 
   flex: none;
   font-size: 40px;
   color: var(--gold);
-  background: linear-gradient(160deg, #ffe3d3 0%, #fff0dc 55%, #ece4ff 100%);
+  background: #f5f5f7;
   border: 1px solid var(--line-soft);
   border-radius: var(--r-card);
 }
@@ -924,8 +921,8 @@ input[type="date"].ctl::-webkit-calendar-picker-indicator { margin: 0 0 0 auto; 
   flex: none;
   font-size: 44px;
   color: var(--gold);
-  background: radial-gradient(circle at 35% 30%, #ffe9dd, #ffd2c0 75%);
-  border: 3px solid rgba(255, 122, 89, 0.55);
+  background: #e8e8ed;
+  border: 3px solid rgba(0, 113, 227, 0.55);
   border-radius: 50%;
 }
 
@@ -941,7 +938,7 @@ input[type="date"].ctl::-webkit-calendar-picker-indicator { margin: 0 0 0 auto; 
 .profile-card .en { margin-top: 4px; font-size: 14px; color: var(--muted); }
 .profile-card .tags { margin-top: 12px; gap: 8px; }
 .profile-card .tag { padding: 3px 10px; font-size: 12px; line-height: 16px; }
-.tag.date { color: var(--muted); border-color: rgba(120, 90, 70, 0.3); }
+.tag.date { color: var(--muted); border-color: rgba(0, 0, 0, 0.3); }
 .profile-card .ds { margin: 14px 0 18px; font-size: 14px; line-height: 22px; color: var(--label); }
 
 /* ---------- Tabs ---------- */
@@ -977,8 +974,8 @@ input[type="date"].ctl::-webkit-calendar-picker-indicator { margin: 0 0 0 auto; 
 .tab.on {
   font-weight: 900;
   color: var(--gold);
-  background: linear-gradient(180deg, rgba(255, 122, 89, 0.2), rgba(255, 122, 89, 0.06));
-  border-color: rgba(255, 122, 89, 0.45);
+  background: linear-gradient(180deg, rgba(0, 113, 227, 0.2), rgba(0, 113, 227, 0.06));
+  border-color: rgba(0, 113, 227, 0.45);
 }
 
 .tab .ti { font-size: 15px; }
@@ -990,7 +987,7 @@ input[type="date"].ctl::-webkit-calendar-picker-indicator { margin: 0 0 0 auto; 
   background: var(--card-bg);
   border: 1px solid var(--line);
   border-radius: 0 0 var(--r-lg) var(--r-lg);
-  scrollbar-color: rgba(255, 122, 89, 0.45) transparent;
+  scrollbar-color: rgba(0, 113, 227, 0.45) transparent;
   scrollbar-width: thin;
 }
 
@@ -1003,7 +1000,7 @@ input[type="date"].ctl::-webkit-calendar-picker-indicator { margin: 0 0 0 auto; 
 .prose hr {
   margin: 20px 0 8px;
   border: 0;
-  border-top: 2px solid rgba(120, 90, 70, 0.18);
+  border-top: 2px solid rgba(0, 0, 0, 0.18);
 }
 
 .prose h3 {
@@ -1051,7 +1048,7 @@ input[type="date"].ctl::-webkit-calendar-picker-indicator { margin: 0 0 0 auto; 
   font-weight: 700;
   color: var(--gold);
   background: var(--active-bg);
-  border: 1px solid rgba(255, 122, 89, 0.35);
+  border: 1px solid rgba(0, 113, 227, 0.35);
   border-radius: 999px;
 }
 
@@ -1116,7 +1113,7 @@ input[type="date"].ctl::-webkit-calendar-picker-indicator { margin: 0 0 0 auto; 
 .tbl-wrap { overflow-x: auto; margin: 10px 0 14px; -webkit-overflow-scrolling: touch; }
 .tbl { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.5; min-width: 360px; }
 .tbl th, .tbl td { padding: 8px 8px; text-align: center; border: 1px solid var(--line); vertical-align: middle; }
-.tbl th { color: var(--gold); background: rgba(255, 122, 89, 0.08); font-weight: 600; white-space: nowrap; }
+.tbl th { color: var(--gold); background: rgba(0, 113, 227, 0.08); font-weight: 600; white-space: nowrap; }
 .tbl td:first-child { color: var(--muted); white-space: nowrap; }
 .tbl sup { font-size: 9px; color: var(--gold); }
 .prose p.warn { padding: 10px 12px; border: 1px solid rgba(232, 112, 90, 0.45); border-radius: 8px; background: rgba(232, 112, 90, 0.08); }
@@ -1180,12 +1177,12 @@ input.date-pick::-webkit-calendar-picker-indicator { position: absolute; inset: 
 .cs-cur { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
 .cs-cur > small, .cs-opt small { margin-left: auto; color: var(--dim-3); font-size: 11px; }
 .cs-arrow { color: var(--gold); flex: none; }
-.cs-list { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); max-height: 320px; overflow-y: auto; margin: 0; padding: 4px 0; list-style: none; background: #ffffff; border: 1px solid rgba(255, 122, 89, 0.4); border-radius: var(--r); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); }
+.cs-list { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); max-height: 320px; overflow-y: auto; margin: 0; padding: 4px 0; list-style: none; background: #ffffff; border: 1px solid rgba(0, 113, 227, 0.4); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
 .cs-grp { padding: 8px 12px 4px; font-size: 11px; letter-spacing: 0.08em; color: var(--gold); }
 .cs-opt { display: flex; align-items: center; gap: 10px; padding: 7px 12px; font-size: 13px; color: var(--cream); cursor: pointer; }
 .cs-opt.active, .cs-opt:hover { background: var(--active-bg); }
 .cs-opt[aria-selected="true"] .cs-nm { color: var(--gold); font-weight: 700; }
-.cs-av { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; flex: none; overflow: hidden; border-radius: 50%; font-size: 14px; color: var(--gold); background: linear-gradient(160deg, #ffe3d3 0%, #fff0dc 55%, #ece4ff 100%); }
+.cs-av { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; flex: none; overflow: hidden; border-radius: 50%; font-size: 14px; color: var(--gold); background: #f5f5f7; }
 .cs-av img { width: 100%; height: 100%; object-fit: cover; }
 
 /* Selected celebrity on the 궁합 page: the list-page card, shown large */
@@ -1197,3 +1194,21 @@ input.date-pick::-webkit-calendar-picker-indicator { position: absolute; inset: 
 .picked-card .celeb .dt { font-size: 12px; }
 .picked-card .celeb .ds { font-size: 13px; line-height: 19px; }
 .picked-card .photo-credit { margin-top: 8px; font-size: 10.5px; }
+
+
+/* ---------- Apple style overrides ---------- */
+body { -webkit-font-smoothing: antialiased; }
+.nav { height: 48px; border-bottom: 0.5px solid var(--line); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+.brand { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: var(--cream); }
+.nav ul a { padding: 6px 14px; font-size: 13px; letter-spacing: 0; border-radius: 980px; }
+.nav ul a.active { background: var(--active-bg); color: var(--gold); }
+.hero { margin-top: 64px; }
+.hero-icon { font-size: 40px; height: 40px; line-height: 40px; color: var(--cream); margin-bottom: 14px; }
+.hero h1 { font-size: 48px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; color: var(--cream); }
+.hero .sub { margin-top: 10px; font-size: 19px; line-height: 1.4; letter-spacing: 0; color: var(--muted); }
+.card { border: 0; box-shadow: var(--shadow-card); }
+.btn-primary { height: 48px; font-weight: 500; letter-spacing: 0; border-radius: 980px; box-shadow: none; background: #0071e3; }
+.btn-primary:hover { background: #0077ed; filter: none; }
+.ctl { background: var(--field-bg); }
+.tag { border-radius: 980px; }
+@media (max-width: 640px) { .hero h1 { font-size: 36px; } }
