@@ -50,10 +50,12 @@
 
           <div id="famousBox">
             <div class="field">
-              <label class="lbl" for="celebSearch">유명인 검색</label>
-              <input class="ctl" type="text" id="celebSearch" placeholder="이름으로 검색…" autocomplete="off">
-              <ul class="suggest hidden" id="suggest"></ul>
-              <div class="picked hidden" id="picked"></div>
+              <label class="lbl" for="celebSelect">유명인 선택</label>
+              <div class="cselect" id="celebSelect">
+                <button type="button" class="ctl cs-btn" id="celebBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="celebList"><span class="cs-cur">유명인을 선택하세요</span><span class="cs-arrow" aria-hidden="true">▾</span></button>
+                <ul class="cs-list hidden" id="celebList" role="listbox" aria-label="유명인 목록" tabindex="-1"></ul>
+              </div>
+              <div class="picked-card hidden" id="picked"></div>
             </div>
           </div>
 

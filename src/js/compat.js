@@ -214,7 +214,7 @@
   }
 
   function bar(label, score) {
-    return '<div class="bar"><span>' + label + '</span><div class="track"><div class="fill" style="width:' + score + '%;background:linear-gradient(90deg,#b8932a,#e6c75a)"></div></div><span class="n">' + score + '</span></div>';
+    return '<div class="bar"><span>' + label + '</span><div class="track"><div class="fill" style="width:' + score + '%;background:linear-gradient(90deg,#f2a93b,#ff7a59)"></div></div><span class="n">' + score + '</span></div>';
   }
   function tbl(head, rows) {
     return '<div class="tbl-wrap"><table class="tbl"><thead><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +

@@ -17,44 +17,99 @@
   $('btnFamous').addEventListener('click', function () { setMode('famous'); });
   $('btnManual').addEventListener('click', function () { setMode('manual'); });
 
+  function btn_(c) {
+    var b = $('celebBtn');
+    b.querySelector('.cs-cur').innerHTML = '<span class="cs-av">' + Saju.avatarInner(c, 120) + '</span><span class="cs-nm">' + esc(c.name) + '</span><small>' + esc(c.date) + '</small>';
+    document.querySelectorAll('#celebList .cs-opt').forEach(function (li) {
+      li.setAttribute('aria-selected', li.getAttribute('data-id') === c.id ? 'true' : 'false');
+    });
+  }
+
   function pick(c) {
     picked = c;
-    $('suggest').classList.add('hidden');
-    $('celebSearch').value = c.name;
+    btn_(c);
     var box = $('picked');
-    box.innerHTML = '<div class="av">' + Saju.avatarInner(c, 120) + '</div>' +
-      '<div><div class="who">' + esc(c.name) + '</div><div class="when">' + esc(c.date) + ' · ' + esc(c.gender) + ' · ' + esc(c.cat) + '</div></div>';
+    // Same card as on the 유명인 list page, shown large.
+    box.innerHTML = '<div class="celeb">' +
+      '<div class="pic">' + Saju.avatarInner(c, 330) + '</div>' +
+      '<div class="info">' +
+      '<div class="nm">' + esc(c.name) + '</div>' +
+      '<div class="en">' + esc(c.en) + '</div>' +
+      '<div class="tags"><span class="tag nat">' + esc(c.nat) + '</span><span class="tag cat">' + esc(c.cat) + '</span></div>' +
+      '<div class="dt">' + esc(c.date) + ' · ' + esc(c.gender) + '</div>' +
+      '<div class="ds">' + esc(c.desc) + '</div>' +
+      '</div></div>' +
+      '<p class="photo-credit">' + Saju.photoCredit(c) + '</p>';
     box.classList.remove('hidden');
   }
 
-  function showSuggest() {
-    var q = $('celebSearch').value.trim().toLowerCase();
-    var list = CELEBS.filter(function (c) {
-      return !q || c.name.toLowerCase().indexOf(q) >= 0 || c.en.toLowerCase().indexOf(q) >= 0;
+  // Custom dropdown (a native <select> cannot show photos): round avatar + name + birth date, grouped by gender.
+  var btn = $('celebBtn'), list = $('celebList');
+  var items = []; // option elements in display order
+  [['남', '남자'], ['여', '여자']].forEach(function (g) {
+    var group = CELEBS.filter(function (c) { return c.gender === g[0]; });
+    if (!group.length) return;
+    var h = document.createElement('li');
+    h.className = 'cs-grp';
+    h.setAttribute('role', 'presentation');
+    h.textContent = g[1];
+    list.appendChild(h);
+    group.forEach(function (c) {
+      var li = document.createElement('li');
+      li.className = 'cs-opt';
+      li.id = 'celeb-opt-' + c.id;
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', 'false');
+      li.setAttribute('data-id', c.id);
+      li.innerHTML = '<span class="cs-av">' + Saju.avatarInner(c, 120) + '</span><span class="cs-nm">' + esc(c.name) + '</span><small>' + esc(c.date) + '</small>';
+      list.appendChild(li);
+      items.push(li);
     });
-    var ul = $('suggest');
-    ul.innerHTML = list.length
-      ? list.map(function (c) {
-          return '<li><button type="button" data-id="' + esc(c.id) + '">' + esc(c.name) + ' <small>' + esc(c.date) + '</small></button></li>';
-        }).join('')
-      : '<li><button type="button" disabled>검색 결과가 없습니다</button></li>';
-    ul.classList.remove('hidden');
-  }
-
-  $('celebSearch').addEventListener('input', function () {
-    picked = null;
-    $('picked').classList.add('hidden');
-    showSuggest();
   });
-  $('celebSearch').addEventListener('focus', showSuggest);
-  $('suggest').addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-id]');
-    if (!b) return;
-    var c = CELEBS.find(function (x) { return x.id === b.getAttribute('data-id'); });
-    if (c) pick(c);
+  var active = -1;
+
+  function setActive(i) {
+    if (!items.length) return;
+    active = Math.max(0, Math.min(items.length - 1, i));
+    items.forEach(function (li, k) { li.classList.toggle('active', k === active); });
+    items[active].scrollIntoView({ block: 'nearest' });
+    btn.setAttribute('aria-activedescendant', items[active].id);
+  }
+  function openList() {
+    list.classList.remove('hidden');
+    btn.setAttribute('aria-expanded', 'true');
+    var cur = picked ? items.findIndex(function (li) { return li.getAttribute('data-id') === picked.id; }) : -1;
+    setActive(cur >= 0 ? cur : 0);
+  }
+  function closeList() {
+    list.classList.add('hidden');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.removeAttribute('aria-activedescendant');
+  }
+  function choose(c) { pick(c); closeList(); btn.focus(); }
+
+  btn.addEventListener('click', function () { list.classList.contains('hidden') ? openList() : closeList(); });
+  btn.addEventListener('keydown', function (e) {
+    var open = !list.classList.contains('hidden');
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!open) openList(); else setActive(active + (e.key === 'ArrowDown' ? 1 : -1));
+    } else if ((e.key === 'Enter' || e.key === ' ') && open) {
+      e.preventDefault();
+      var c = CELEBS.find(function (x) { return x.id === items[active].getAttribute('data-id'); });
+      if (c) choose(c);
+    } else if (e.key === 'Escape' && open) {
+      closeList();
+    }
+  });
+  list.addEventListener('click', function (e) {
+    var li = e.target.closest('li.cs-opt');
+    if (!li) return;
+    var c = CELEBS.find(function (x) { return x.id === li.getAttribute('data-id'); });
+    if (c) choose(c);
   });
   document.addEventListener('click', function (e) {
-    if (!e.target.closest('#famousBox')) $('suggest').classList.add('hidden');
+    if (!e.target.closest('#celebSelect')) closeList();
   });
 
   // Preselect a celebrity from ?celeb=<id>
@@ -94,7 +149,7 @@
 
     var n2, d2;
     if (mode === 'famous') {
-      if (!picked) { err('궁합을 볼 유명인을 선택해 주세요.'); $('celebSearch').focus(); return; }
+      if (!picked) { err('궁합을 볼 유명인을 선택해 주세요.'); $('celebBtn').focus(); return; }
       n2 = picked.name; d2 = Saju.parseDate(picked.date);
     } else {
       n2 = $('p2Name').value.trim() || '상대방';
@@ -114,7 +169,7 @@
     var out = $('compatResult');
     out.innerHTML =
       '<div class="result-head"><h2>' + esc(n1) + ' ♡ ' + esc(n2) + '</h2><p>사주·별자리·수비학으로 본 두 사람의 궁합</p></div>' +
-      '<div class="score"><div class="ring" style="background:conic-gradient(#d4af37 0 ' + deg + 'deg, rgba(255,255,255,0.06) ' + deg + 'deg 360deg)"><span>' + r.score + '</span></div>' +
+      '<div class="score"><div class="ring" style="background:conic-gradient(#ff7a59 0 ' + deg + 'deg, rgba(120,90,70,0.12) ' + deg + 'deg 360deg)"><span>' + r.score + '</span></div>' +
       '<div class="grade">' + r.grade + '</div></div>' +
       '<div class="duo">' +
       '<div class="chip"><div class="k">' + esc(n1) + '</div><div class="v">일주 ' + Saju.ganji(a.day) + '<br>' + Saju.ANIMALS[a.year.b] + '띠 · ' + Saju.zodiac(d1.m, d1.d, d1.y) + '</div></div>' +

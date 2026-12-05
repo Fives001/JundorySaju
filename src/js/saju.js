@@ -15,7 +15,7 @@
   var WA = ['과', '와', '와', '과', '와'];
   var EUN = ['은', '는', '는', '은', '는'];
   var EL_CLASS = ['el-wood', 'el-fire', 'el-earth', 'el-metal', 'el-water'];
-  var EL_COLOR = ['#6fbf73', '#e8705a', '#c8a050', '#d9d4c7', '#5b8fe0'];
+  var EL_COLOR = ['#4aa55a', '#e8553a', '#c9922e', '#9a958c', '#3f7fd0'];
   var HOURS = ['자시', '축시', '인시', '묘시', '진시', '사시', '오시', '미시', '신시', '유시', '술시', '해시'];
 
   var DAY_MASTER = [
@@ -150,9 +150,15 @@
   }
 
   // Avatar markup for a celebrity: Wikimedia Commons thumbnail if known, otherwise the first letter.
+  // Commons serves pre-rendered thumbnails only at standard widths; other widths are generated on demand and load slowly.
+  function stdWidth(w) {
+    var steps = [120, 250, 330, 500, 960], best = steps[0];
+    for (var i = 0; i < steps.length; i++) if (Math.abs(steps[i] - w) < Math.abs(best - w)) best = steps[i];
+    return best;
+  }
   function photoUrl(c, w) {
     var ph = window.CELEB_PHOTOS && window.CELEB_PHOTOS[c.id];
-    return ph ? 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(ph.file) + '?width=' + (w || 240) : null;
+    return ph ? 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(ph.file) + '?width=' + stdWidth(w || 240) : null;
   }
   function avatarInner(c, w) {
     var letter = esc(c.name.charAt(0));

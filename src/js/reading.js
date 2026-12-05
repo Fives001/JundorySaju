@@ -210,7 +210,7 @@
       : '';
 
     // 3. weighted strength
-    var groupColors = ['#e8c35a', '#6fbf73', '#c8a050', '#e8705a', '#5b8fe0'];
+    var groupColors = ['#f2a93b', '#4aa55a', '#c9922e', '#e8553a', '#3f7fd0'];
     var gBars = pctBars(SD.GROUP_NAME, st.groups, groupColors, '%');
     var maxG = st.groups.indexOf(Math.max.apply(null, st.groups));
     var minG = st.groups.indexOf(Math.min.apply(null, st.groups));
@@ -349,7 +349,7 @@
     var py = pyOf(dt, thisYear);
     var pm = reduce(py + now.m);
     var pd = reduce(pm + now.d);
-    var scoreBars = pctBars(['총운', '재물운', '직장·명예', '애정운', '건강운', '학업·창의'], [t.total, t.parts.money, t.parts.work, t.parts.love, t.parts.health, t.parts.study], ['#d4af37', '#c8a050', '#5b8fe0', '#e8705a', '#6fbf73', '#9b7be0'], '점');
+    var scoreBars = pctBars(['총운', '재물운', '직장·명예', '애정운', '건강운', '학업·창의'], [t.total, t.parts.money, t.parts.work, t.parts.love, t.parts.health, t.parts.study], ['#ff7a59', '#f2a93b', '#3f7fd0', '#e8553a', '#4aa55a', '#8a6fd6'], '점');
     var relHtml = t.rels.length
       ? '<ul class="tree">' + t.rels.map(function (x) { return '<li><b>' + x.place + ' ' + S.BRANCHES[x.branch] + ' · ' + x.type + ':</b> ' + T.REL_PLACE[x.place] + ' 쪽에서 ' + T.DAILY_REL[x.type] + '</li>'; }).join('') + '</ul>'
       : '<p>오늘의 지지는 내 사주의 네 지지와 합·충이 없어 큰 변동 없이 평온하게 흐릅니다.</p>';
